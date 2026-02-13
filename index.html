@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Diya ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.heart{
+    position:absolute;
+    bottom:-20px;
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    to{transform:translateY(-120vh);opacity:0;}
+}
+
+.container{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+    width:90%;
+    max-width:430px;
+    text-align:center;
+    z-index:2;
+}
+
+h1,h2{color:#ff4b5c;}
+p{color:#555;}
+
+.buttons{margin-top:25px;position:relative;height:60px;}
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+}
+#yesBtn{background:#ff4b5c;color:white;}
+#noBtn{background:#ddd;position:absolute;left:200px;}
+
+.gifts{display:none;margin-top:25px;}
+.gift{
+    background:#ffe6eb;
+    margin:10px 0;
+    padding:15px;
+    border-radius:15px;
+    font-weight:bold;
+    color:#ff4b5c;
+    cursor:pointer;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    justify-content:center;
+    align-items:center;
+    z-index:5;
+}
+
+.modal-content{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    width:90%;
+    max-width:450px;
+    max-height:80vh;
+    overflow-y:auto;
+    text-align:left;
+}
+
+.close{float:right;font-size:24px;cursor:pointer;}
+
+.photo-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+.photo-grid img{
+    width:100%;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+#surprise{
+    display:none;
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+    color:#ff4b5c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Diya, Will You Be My Valentine? 💖</h1>
+<p id="compliment">You’re my favorite person ❤️</p>
+
+<div class="buttons">
+<button id="yesBtn">Yes 💕</button>
+<button id="noBtn">No 🙈</button>
+</div>
+
+<div class="gifts" id="gifts">
+<h2>For You, Diya 🎁</h2>
+<div class="gift" onclick="openModal('quiz')">📘 Quiz for Diya</div>
+<div class="gift" id="letterGift" style="opacity:.5;pointer-events:none">💌 Letter for Diya 🔒</div>
+<div class="gift" onclick="openModal('photo')">📸 Diya & Me</div>
+<div id="surprise">I love you, Diya ❤️</div>
+</div>
+</div>
+
+<div class="modal" id="quiz">
+<div class="modal-content">
+<span class="close" onclick="closeModal('quiz')">&times;</span>
+<h2>💖 Quiz for Diya</h2>
+<p>
+<b>Who’s always thinking about Diya?</b><br>A) Me<br>B) Still me<br><br>
+<b>Who would drop everything just for Diya?</b><br>A) Me<br>B) Obviously me<br><br>
+<b>Who knows Diya better than anyone?</b><br>A) Me<br>B) Me on a deeper level<br><br>
+<b>Who’s Diya’s biggest fan?</b><br>A) Me<br>B) Me with extra enthusiasm<br><br>
+<b>Who’s choosing Diya every single time?</b><br>A) Me<br>B) Me, no hesitation 😌
+</p>
+<button onclick="unlockLetter()">Finish Quiz 💖</button>
+</div>
+</div>
+
+<div class="modal" id="letter">
+<div class="modal-content">
+<span class="close" onclick="closeModal('letter')">&times;</span>
+<h2>💌 My Letter to Diya</h2>
+<p id="typedLetter"></p>
+</div>
+</div>
+
+<div class="modal" id="photo">
+<div class="modal-content">
+<span class="close" onclick="closeModal('photo')">&times;</span>
+<h2>📸 Memories with Diya</h2>
+<div class="photo-grid">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+<img src="photo5.jpg">
+</div>
+</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const gifts = document.getElementById("gifts");
+const compliment = document.getElementById("compliment");
+const letterGift = document.getElementById("letterGift");
+const surprise = document.getElementById("surprise");
+
+const compliments=[
+"Diya, you’re absolutely beautiful ❤️",
+"Diya, you make my world brighter ✨",
+"Diya, you’re my happy place 💕",
+"Diya, you mean everything to me 🥰"
+];
+
+setInterval(()=>{
+compliment.innerText=compliments[Math.floor(Math.random()*compliments.length)];
+},3000);
+
+noBtn.onmouseover=()=>{
+noBtn.style.left=Math.random()*250+"px";
+noBtn.style.top=Math.random()*80+"px";
+};
+
+function openModal(id){
+document.getElementById(id).style.display="flex";
+}
+
+function closeModal(id){
+document.getElementById(id).style.display="none";
+}
+
+function unlockLetter(){
+letterGift.style.opacity=1;
+letterGift.style.pointerEvents="auto";
+letterGift.onclick=()=>openModal('letter');
+closeModal('quiz');
+surprise.style.display="block";
+typeLetter();
+}
+
+const letterText = `My Dearest Diyu baby,
+
+Happy Valentine’s Day, Diyu baby ❤️  
+So first of all I was thinking whether to send this on propose day or Valentine’s Day —
+okay, you’ll know when you get this 😌
+
+You feel like my home, my safe place.
+You never judge me, and you don’t just make my days better —
+you make *me* better.
+You’ve taught me so much without even trying.
+
+Every little thing about you somehow becomes my favorite.
+It feels like God gave you special powers —
+you make my ordinary moments and days feel special just by being in them.
+
+I’m missing you more than last time.
+Happy Valentine’s Day, Diya ❤️  
+My Diya.
+
+Always you.  
+Always us. 💖`;
+
+let index=0;
+function typeLetter(){
+const target=document.getElementById("typedLetter");
+target.innerHTML="";
+index=0;
+const interval=setInterval(()=>{
+target.innerHTML+=letterText[index]=="\n"?"<br>":letterText[index];
+index++;
+if(index>=letterText.length)clearInterval(interval);
+},50);
+}
+
+/* Hearts */
+let heartInterval;
+
+function startHearts(speed){
+clearInterval(heartInterval);
+heartInterval=setInterval(()=>{
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+15+"px";
+heart.style.animationDuration=Math.random()*3+3+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},speed);
+}
+
+startHearts(400);
+
+yesBtn.onclick=()=>{
+gifts.style.display="block";
+document.querySelector(".buttons").style.display="none";
+startHearts(200);
+};
+</script>
+
+</body>
+</html>
